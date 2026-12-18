@@ -1,0 +1,33 @@
+# --- Secrets (NEVER commit) ---
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+secrets*.json
+credentials*.json
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+.python-version
+
+# --- Caches / tooling ---
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+
+# --- Local data (conversations/doc stores stay on-device, never in the repo) ---
+data/
+*.db
+*.sqlite3
+
+# --- OS / editor ---
+.DS_Store
+.vscode/
+.idea/
