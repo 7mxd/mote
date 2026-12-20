@@ -1,10 +1,67 @@
 import datetime
 import json
+from urllib import parse, request
+
+# API URLs & DICTs for the `get_weather` tool
+GEOCODE_URL = "https://geocoding-api.open-meteo.com/v1/search"
+FORECAST_URL = "https://api.open-meteo.com/v1/forecast"
+WEATHER_CODES = {
+    0: "Clear sky",
+	1: "Mainly clear",
+	2: "Partly cloudy",
+	3: "Overcast",
+	45: "Fog",
+	48: "Depositing rime fog",
+	51: "Light drizzle",
+	53: "Moderate drizzle",
+	55: "Dense drizzle",
+	56: "Light freezing drizzle",
+	57: "Dense freezing drizzle",
+	61: "Slight rain",
+	63: "Moderate rain",
+	65: "Heavy rain",
+	66: "Light freezing rain",
+	67: "Heavy freezing rain",
+	71: "Slight snowfall",
+	73: "Moderate snowfall",
+	75: "Heavy snowfall",
+	77: "Snow grains",
+	80: "Slight rain showers",
+	81: "Moderate rain showers",
+	82: "Violent rain showers",
+	85: "Slight snow showers",
+	86: "Heavy snow showers",
+	95: "Thunderstorm",
+	96: "Thunderstorm with slight hail",
+	97: "Heavy thunderstorm",
+	99: "Thunderstorm with heavy hail"
+}
 
 
 def get_current_time(): 
     current_time = datetime.datetime.now().astimezone().strftime("%A %d %B %Y, %H:%M %Z")
     return current_time
+
+
+def get_weather(city): 
+    query = parse.urlencode({"name": city, "count": 1})
+    with request.urlopen(GEOCODE_URL+"?"+query, timeout=10) as response:
+        places = json.load(response)
+    if "results" not in places:
+        return f"No place found named {city}."
+    place = places["results"][0]
+
+    query = parse.urlencode({
+        "latitude": place["latitude"], 
+        "longitude": place["longitude"],
+        "current": "temperature_2m,weather_code,wind_speed_10m", 
+        "timezone": "auto"
+        })
+    with request.urlopen(FORECAST_URL+"?"+query, timeout=10) as response:
+        weather = json.load(response)
+    now = weather["current"]
+    condition = WEATHER_CODES.get(now["weather_code"], "unknown")
+    return f"{place['name']}, {place['country']}: {condition}, {now['temperature_2m']}°C, wind {now['wind_speed_10m']} km/h (as of {now['time']})"
 
 
 def run_tool(name, arguments):
