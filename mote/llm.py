@@ -6,9 +6,10 @@ client = OpenAI(
     api_key=config.API_KEY,
 )
 
-def chat_with_model(messages): 
+def chat_with_model(messages, tools): 
     response = client.chat.completions.create(
         model=config.MODEL,
         messages=messages,
+        tools=tools,
     )
     return response

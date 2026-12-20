@@ -1,5 +1,37 @@
 import openai
-from mote import llm
+from mote import llm, tools
+
+MAX_TOOL_ROUNDS = 5
+
+
+def run_turn(messages): 
+    for _ in range(MAX_TOOL_ROUNDS):
+        response = llm.chat_with_model(messages, tools.TOOLS)
+        message = response.choices[0].message
+
+        if not message.tool_calls:
+            return response
+
+        tool_calls = []
+        for call in message.tool_calls:
+            tool_calls.append({
+                "id": call.id, 
+                "type": "function",
+                "function": {"name": call.function.name, "arguments": call.function.arguments}
+                })
+        messages.append({
+            "role": "assistant", "content": message.content, "tool_calls": tool_calls
+            })
+
+        for call in message.tool_calls:
+            print(f"[tool call] {call.function.name} {call.function.arguments}")
+            result = tools.run_tool(call.function.name, call.function.arguments)
+            messages.append({
+                "role": "tool", "tool_call_id": call.id, "content": result
+                })
+
+    return response
+
 
 def run():
     messages = [
@@ -15,14 +47,16 @@ def run():
             elif user_text == "":
                 continue
 
+            turn_start = len(messages)
             messages.append({"role": "user", "content": user_text})
             try:
-                response = llm.chat_with_model(messages)
+                response = run_turn(messages)
             except openai.APIConnectionError:
                 print("Error: Could not connect to the model. Please check your model provider and try again.\n")
-                messages.pop()
+                del messages[turn_start:]
                 continue
-            reply = response.choices[0].message.content
+            message = response.choices[0].message
+            reply = message.content
             messages.append({"role": "assistant", "content": reply})
 
             print(f"Mote: {reply}\nUsage: {response.usage.prompt_tokens} prompt tokens\n")
