@@ -26,9 +26,14 @@ Plain Python against an OpenAI-compatible local endpoint. Learning the loop *is*
 ## Privacy (product rule, enforced in code later)
 
 - **No conversation or private user data** is stored on any server/DB we run.
-- The only data that may leave the device is: (a) a single question+answer the user
-  **explicitly** sends via a transparent "Report" button, and (b) feature-level usage
-  telemetry (which feature, when, how often) — **never** content.
+- The only data that may leave the device is:
+  - (a) a single question+answer the user **explicitly** sends via a transparent
+    "Report" button;
+  - (b) feature-level usage telemetry (which feature, when, how often), **never** content;
+  - (c) the inputs of a tool call that needs an outside service (e.g. a city name sent to
+    a weather API), shown to the user in full and approved by them before each call. As
+    with any web request, that service also sees the user's IP address. Every such tool
+    must be registered as a network tool and gated in code.
 
 ## Secrets
 

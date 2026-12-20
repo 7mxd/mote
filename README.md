@@ -41,9 +41,13 @@ On top of the engine grows the product: a customizable agent that lives across y
 
 ## Privacy
 
-- **No conversation or private data** is stored on any server.
-- The only things that can ever leave your device: a single Q+A you **explicitly** send
-  via a transparent "Report" button, and feature-level usage counts — **never** content.
+- **No conversation or private data** is stored on any server we run.
+- The only things that can ever leave your device:
+  - a single Q+A you **explicitly** send via a transparent "Report" button;
+  - feature-level usage counts, **never** content;
+  - the inputs of a tool call that needs an outside service (for example, a city name
+    sent to a weather service), shown to you in full and approved by you before each
+    call. As with any web request, that service also sees your IP address.
 
 ## Status
 
