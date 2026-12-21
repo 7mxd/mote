@@ -25,7 +25,15 @@ def run_turn(messages):
 
         for call in message.tool_calls:
             print(f"[tool call] {call.function.name} {call.function.arguments}")
-            result = tools.run_tool(call.function.name, call.function.arguments)
+            allowed = True
+            if call.function.name in tools.NETWORK_TOOLS:
+                print(f"{call.function.name} will send {call.function.arguments} to {tools.NETWORK_TOOLS[call.function.name]}.")
+                answer = input("Allow? (y/n) ")
+                allowed = (answer.strip().lower() in ["y", "yes"])
+            if allowed:
+                result = tools.run_tool(call.function.name, call.function.arguments)
+            else:
+                result = "Skipped: the user answered no to sending this input, so nothing was sent. Tell the user you skipped it because they said no, and that they can ask again and answer y."
             messages.append({
                 "role": "tool", "tool_call_id": call.id, "content": result
                 })

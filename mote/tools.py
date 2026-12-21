@@ -84,4 +84,11 @@ TOOLS = [
     },
 ]
 
-FUNCTIONS = {"get_current_time": get_current_time}
+FUNCTIONS = {
+    "get_current_time": get_current_time,
+    "get_weather": get_weather,
+    }
+
+NETWORK_TOOLS = {
+    "get_weather": "Open-Meteo"
+    }
