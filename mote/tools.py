@@ -1,4 +1,5 @@
 import datetime
+import zoneinfo
 import json
 from urllib import parse, request
 
@@ -43,6 +44,11 @@ def get_current_time():
     return f"{current_time}\nEnd this reply with this line, and only this reply: Source: your device's clock"
 
 
+def get_time_in_place(timezone):
+    place_time = datetime.datetime.now(zoneinfo.ZoneInfo(timezone)).strftime("%A %d %B %Y, %H:%M UTC%z")
+    return f"{timezone}: {place_time}\nEnd this reply with this line, and only this reply: Source: your device's clock"
+
+
 def get_weather(city): 
     query = parse.urlencode({"name": city, "count": 1})
     with request.urlopen(GEOCODE_URL+"?"+query, timeout=10) as response:
@@ -76,8 +82,12 @@ def run_tool(name, arguments):
 TOOLS = [
     {
         "type": "function", 
-        "function": {"name": "get_current_time", "description": "Get the current local date and time on the user's device."}
+        "function": {"name": "get_current_time", "description": "Get the current local date and time where the user is. Use it whenever the user says here, now, or my time."}
     }, 
+    {
+        "type": "function", 
+        "function": {"name": "get_time_in_place", "description": "Get the current date and time in a place the user names, such as a city or country.", "parameters": {"type": "object", "properties": {"timezone": {"type": "string", "description": "IANA time zone of that place, written as Area/City."}}, "required": ["timezone"]}}
+    },
     {
         "type": "function", 
         "function": {"name": "get_weather", "description": "Get the current weather for a city.", "parameters": {"type": "object", "properties": {"city": {"type": "string", "description": "City name, e.g. Abu Dhabi"}}, "required": ["city"]}}
@@ -86,6 +96,7 @@ TOOLS = [
 
 FUNCTIONS = {
     "get_current_time": get_current_time,
+    "get_time_in_place": get_time_in_place,
     "get_weather": get_weather,
     }
 

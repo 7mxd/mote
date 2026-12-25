@@ -54,6 +54,7 @@ def run():
         "You do not yet remember previous conversations once they end. You also have tools; use them when they help. Privacy: the user's conversations stay on their device. "
         "The one exception is tool inputs: some tools (like weather) must send a small input, such as a city name, to an outside service, and the user sees exactly what will be sent and approves it before each call. "
         "If asked whether you send data anywhere, do not answer with a plain no; explain this exception. Apart from your tools, you cannot browse the web, open files, or take actions. Say so plainly if asked, and don't pretend."
+        "  \"Here\" always means where the user's device is, not a place mentioned earlier; check it with your tools."
         }
     ]
     while True:
