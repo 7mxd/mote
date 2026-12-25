@@ -40,7 +40,7 @@ WEATHER_CODES = {
 
 def get_current_time(): 
     current_time = datetime.datetime.now().astimezone().strftime("%A %d %B %Y, %H:%M %Z")
-    return current_time
+    return f"{current_time}\nEnd this reply with this line, and only this reply: Source: your device's clock"
 
 
 def get_weather(city): 
@@ -61,7 +61,7 @@ def get_weather(city):
         weather = json.load(response)
     now = weather["current"]
     condition = WEATHER_CODES.get(now["weather_code"], "unknown")
-    return f"{place['name']}, {place['country']}: {condition}, {now['temperature_2m']}°C, wind {now['wind_speed_10m']} km/h (as of {now['time']})"
+    return f"{place['name']}, {place['country']}: {condition}, {now['temperature_2m']}°C, wind {now['wind_speed_10m']} km/h (as of {now['time']})\nEnd this reply with this line, and only this reply: Source: Open-Meteo"
 
 
 def run_tool(name, arguments):
