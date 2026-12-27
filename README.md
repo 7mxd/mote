@@ -1,3 +1,8 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/brand/mote-banner-dark.svg">
+  <img alt="Six Motes, each in its own colour and mood, next to the word mote" src="assets/brand/mote-banner.svg">
+</picture>
+
 # Mote
 
 Mote is the backend of a personal AI agent that runs on a **local, open-weight LLM**. The
@@ -26,6 +31,10 @@ Mote currently runs as a chat in the terminal.
 - **Sources:** tool results carry their source, and Mote cites it at the end of the reply.
 - **Skills:** each skill is a Markdown file in [`skills/`](skills/), loaded only when a
   request needs it. The first one is [`morning-brief`](skills/morning-brief.md).
+
+<p align="center">
+  <img alt="Mote asks before sending a city name to a weather service, then looks pleased after a yes" src="assets/brand/mote-gate.gif" width="560">
+</p>
 
 ## Run it
 
