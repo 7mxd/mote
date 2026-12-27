@@ -1,7 +1,9 @@
 import datetime
 import zoneinfo
 import json
+import os
 from urllib import parse, request
+from mote import skills
 
 # API URLs & DICTs for the `get_weather` tool
 GEOCODE_URL = "https://geocoding-api.open-meteo.com/v1/search"
@@ -41,6 +43,9 @@ WEATHER_CODES = {
 
 def get_current_time(): 
     current_time = datetime.datetime.now().astimezone().strftime("%A %d %B %Y, %H:%M %Z")
+    _, _, zone = os.path.realpath("/etc/localtime").partition("zoneinfo/")
+    if zone != "":
+        current_time += f" (device time zone: {zone})"
     return f"{current_time}\nEnd this reply with this line, and only this reply: Source: your device's clock"
 
 
@@ -90,7 +95,11 @@ TOOLS = [
     },
     {
         "type": "function", 
-        "function": {"name": "get_weather", "description": "Get the current weather for a city.", "parameters": {"type": "object", "properties": {"city": {"type": "string", "description": "City name, e.g. Abu Dhabi"}}, "required": ["city"]}}
+        "function": {"name": "get_weather", "description": "Get the current weather for a city.", "parameters": {"type": "object", "properties": {"city": {"type": "string", "description": "City name."}}, "required": ["city"]}}
+    },
+    {
+        "type": "function", 
+        "function": {"name": "load_skill", "description": f"Load the user's instructions for a job. When a request matches a skill below, call this first and follow what it returns.\nSkills:\n{skills.list_skills()}", "parameters": {"type": "object", "properties": {"name": {"type": "string", "description": "Name of the skill, exactly as listed."}}, "required": ["name"]}}
     },
 ]
 
@@ -98,6 +107,7 @@ FUNCTIONS = {
     "get_current_time": get_current_time,
     "get_time_in_place": get_time_in_place,
     "get_weather": get_weather,
+    "load_skill": skills.load_skill,
     }
 
 NETWORK_TOOLS = {

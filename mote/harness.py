@@ -76,7 +76,7 @@ def run():
                 del messages[turn_start:]
                 continue
             message = response.choices[0].message
-            reply = message.content
+            reply = message.content.replace("\n\nSource:", "\nSource:").replace("\n\nالمصدر:", "\nالمصدر:")
             messages.append({"role": "assistant", "content": reply})
 
             print(f"Mote: {reply}\nUsage: {response.usage.prompt_tokens} prompt tokens\n")

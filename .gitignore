@@ -31,3 +31,7 @@ data/
 .DS_Store
 .vscode/
 .idea/
+
+# --- Folders for Personal Use ---
+docs/
+lessons/
