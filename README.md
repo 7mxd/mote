@@ -1,9 +1,10 @@
 # Mote
 
-A personal AI agent built **from scratch, by hand** — no agent framework hiding the
-machinery. Mote runs on a **local, open-weight model** (nothing phones home), and every
-part of its engine is written line by line as a way to learn — and show — how agents
-actually work underneath.
+Mote is the backend of a personal AI agent that runs on a **local, open-weight LLM**. The
+model, the conversation and the agent loop all stay on your own machine.
+
+It is built **from scratch, by hand**, with no agent framework. Every part of the engine is
+written line by line, as a way to learn and to show how agents work underneath.
 
 > A *Mote* is the agent "species." You adopt one and give *your* Mote its own name and
 > character. The brand is the kind; the name is yours.
@@ -11,40 +12,80 @@ actually work underneath.
 ## Why this exists
 
 Most "build an AI agent" tutorials hand you a framework and you never see the loop. Mote
-goes the other way: the **agent harness** (the plan → act → observe loop), **tool calling**,
+goes the other way: the **agent harness** (the plan → act → observe loop), **tool calling**
 and **reusable skills** are all hand-written in plain Python against a local
-OpenAI-compatible endpoint. Each step ships a beginner-friendly lesson that explains the
-idea first (*what is a harness?*) and then the code.
+OpenAI-compatible endpoint.
+
+## What works today
+
+Mote currently runs as a chat in the terminal.
+
+- **Tools:** the current time, the time in another place, and the current weather.
+- **Approval gate:** before a tool sends anything to an outside service, Mote shows exactly
+  what will be sent and waits for your yes or no.
+- **Sources:** tool results carry their source, and Mote cites it at the end of the reply.
+- **Skills:** each skill is a Markdown file in [`skills/`](skills/), loaded only when a
+  request needs it. The first one is [`morning-brief`](skills/morning-brief.md).
+
+## Run it
+
+You need [Ollama](https://ollama.com) and Python. Mote is developed on macOS with
+Python 3.13.
+
+```bash
+ollama pull qwen3:8b
+git clone https://github.com/7mxd/mote.git
+cd mote
+python3 -m venv .venv
+source .venv/bin/activate
+pip install openai
+python -m mote
+```
+
+Keep Ollama running, then try `morning brief`. Type `exit` to leave.
+
+To use another model or endpoint, set the environment variables listed in
+[`.env.example`](.env.example). Mote reads them from your shell and does not load a `.env`
+file by itself.
 
 ## Stack
 
-- **Model:** currently [Qwen3](https://ollama.com/library/qwen3) (Apache-2.0), served
-  locally via [Ollama](https://ollama.com) behind its OpenAI-compatible API.
-- **Language:** Python (standard library + an OpenAI-compatible client). No agent framework.
-- **Privacy:** conversations stay on your machine. See [Privacy](#privacy).
+- **Model:** currently [Qwen3](https://ollama.com/library/qwen3) 8B (Apache-2.0), served
+  locally by [Ollama](https://ollama.com) through its OpenAI-compatible API.
+- **Language:** Python, using the standard library and the `openai` client. No agent
+  framework.
+- **Weather data:** [Open-Meteo](https://open-meteo.com).
 
 ## The build ladder
 
-Each rung adds one capability and one lesson.
+Each rung adds one capability.
 
-| Rung | Capability |
-|------|-----------|
-| M0 | Local model answers a single prompt |
-| M1 | The harness loop (think → act → observe) |
-| M2 | First tool + human-approval gate, with source citations |
-| M3 | Reusable skills loaded from files |
-| M4 | Memory across runs |
-| M5 | Background jobs (proactive, nobody waiting) |
+| Rung | Capability | Status |
+|------|-----------|--------|
+| M0 | Local model answers a single prompt | Done |
+| M1 | The harness loop (think → act → observe) | Done |
+| M2 | First tool and human approval gate, with source citations | Done |
+| M3 | Reusable skills loaded from files | In progress |
+| M4 | Memory across runs | Planned |
+| M5 | Background jobs (proactive, nobody waiting) | Planned |
 
-On top of the engine grows the product: a customizable agent that lives across your phone
-(home-screen widgets), connects to your tools, and works both live and in the background.
+## Where it is going
+
+This repository stays the backend. Other parts will connect to it:
+
+- **WhatsApp (goal):** talk to your Mote from WhatsApp, either directly or with Hermes as
+  the link between the two.
+- **Frontend (future idea):** an interface for Mote, in its own repository.
+
+Neither of these is built yet. Messages sent through WhatsApp pass through its servers, so
+the privacy section below will be updated before that link is released.
 
 ## Privacy
 
 - **No conversation or private data** is stored on any server we run.
 - The only things that can ever leave your device:
-  - a single Q+A you **explicitly** send via a transparent "Report" button;
-  - feature-level usage counts, **never** content;
+  - a single Q+A you **explicitly** send via a transparent "Report" button (not built yet);
+  - feature-level usage counts, **never** content (not built yet);
   - the inputs of a tool call that needs an outside service (for example, a city name
     sent to a weather service), shown to you in full and approved by you before each
     call. As with any web request, that service also sees your IP address.
@@ -53,10 +94,9 @@ On top of the engine grows the product: a customizable agent that lives across y
 
 Early and in active construction. Built in public, commit by commit.
 
-## Licenses
+## License
 
-- **Code:** [AGPL-3.0](LICENSE).
-- **Lessons** (`lessons/`): [CC BY-SA 4.0](lessons/LICENSE).
+[AGPL-3.0](LICENSE).
 
 ## Author
 
