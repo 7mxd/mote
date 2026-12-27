@@ -74,7 +74,7 @@ Each rung adds one capability.
 | M0 | Local model answers a single prompt | Done |
 | M1 | The harness loop (think → act → observe) | Done |
 | M2 | First tool and human approval gate, with source citations | Done |
-| M3 | Reusable skills loaded from files | In progress |
+| M3 | Reusable skills loaded from files | Done |
 | M4 | Memory across runs | Planned |
 | M5 | Background jobs (proactive, nobody waiting) | Planned |
 
