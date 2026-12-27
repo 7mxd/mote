@@ -10,7 +10,7 @@ backend, the entire point is destroyed.
   (`mote/` package, the harness loop, tools, skills, memory, jobs — any `.py` that
   runs the agent).
 - **The AI assistant MAY:**
-  - Write the lessons (`lessons/`), docs, and diagrams.
+  - Explain concepts and the next step in chat, and write docs and diagrams.
   - Review code Ahmed wrote and explain what's wrong (words, not patches).
   - Write non-backend scaffolding: `README`, `LICENSE`, `.gitignore`, `.env.example`,
     CI config, this file.
