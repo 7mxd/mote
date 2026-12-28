@@ -27,7 +27,8 @@ Mote currently runs as a chat in the terminal.
 
 - **Tools:** the current time, the time in another place, and the current weather.
 - **Approval gate:** before a tool sends anything to an outside service, Mote shows exactly
-  what will be sent and waits for your yes or no.
+  what will be sent and asks you. You can allow it once, always allow that tool, or say
+  no. Typing `/reset-approvals` makes Mote ask again for every tool.
 - **Sources:** tool results carry their source, and Mote cites it at the end of the reply.
 - **Skills:** each skill is a Markdown file in [`skills/`](skills/), loaded only when a
   request needs it. The first one is [`morning-brief`](skills/morning-brief.md).
@@ -96,8 +97,9 @@ the privacy section below will be updated before that link is released.
   - a single Q+A you **explicitly** send via a transparent "Report" button (not built yet);
   - feature-level usage counts, **never** content (not built yet);
   - the inputs of a tool call that needs an outside service (for example, a city name
-    sent to a weather service), shown to you in full and approved by you before each
-    call. As with any web request, that service also sees your IP address.
+    sent to a weather service), shown to you in full every time. You approve each
+    call, or choose to always allow that tool, which you can undo at any time. As with
+    any web request, that service also sees your IP address.
 
 ## Status
 

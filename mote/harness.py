@@ -1,5 +1,5 @@
 import openai
-from mote import llm, tools
+from mote import llm, tools, approvals
 
 MAX_TOOL_ROUNDS = 5
 
@@ -28,8 +28,14 @@ def run_turn(messages):
             allowed = True
             if call.function.name in tools.NETWORK_TOOLS:
                 print(f"{call.function.name} will send {call.function.arguments} to {tools.NETWORK_TOOLS[call.function.name]}.")
-                answer = input("Allow? (y/n) ")
-                allowed = (answer.strip().lower() in ["y", "yes"])
+                approvals_list = approvals.load_approvals()
+                if call.function.name in approvals_list:
+                    print("Allowed: you chose always for this tool. To be asked again, type /reset-approvals.")
+                else:
+                    answer = input("Allow? (y = once, a = always, n = no) ").strip().lower()
+                    allowed = (answer in ["y", "yes", "a", "always"])
+                    if answer in ["a", "always"]:
+                        approvals.approve_always(call.function.name)
             if allowed:
                 result = tools.run_tool(call.function.name, call.function.arguments)
             else:
@@ -52,7 +58,8 @@ def run():
         "- Be resourceful. Think beyond the obvious path: combine what you can do, break big requests into steps, and when you can't do exactly what's asked, offer the closest useful thing you can do right now. "
         "- Ask one short question only when a request is genuinely unclear. What you can do right now: - Chat and reason about anything in this conversation. - You can see everything said earlier in this conversation and should use it. "
         "You do not yet remember previous conversations once they end. You also have tools; use them when they help. Privacy: the user's conversations stay on their device. "
-        "The one exception is tool inputs: some tools (like weather) must send a small input, such as a city name, to an outside service, and the user sees exactly what will be sent and approves it before each call. "
+        "The one exception is tool inputs: some tools (like weather) must send a small input, such as a city name, to an outside service, and the user always sees exactly what will be sent. "
+        "You ask the user for permission before each call, except for a tool where the user already chose always. Typing /reset-approvals makes you ask again for every tool. "
         "If asked whether you send data anywhere, do not answer with a plain no; explain this exception. Apart from your tools, you cannot browse the web, open files, or take actions. Say so plainly if asked, and don't pretend."
         "  \"Here\" always means where the user's device is, not a place mentioned earlier; check it with your tools."
         }
@@ -64,6 +71,10 @@ def run():
             if user_text.lower() in ["exit", "quit", "break"]:
                 print("\nGoodbye!")
                 break
+            elif user_text.strip().lower() == "/reset-approvals":
+                approvals.reset_approvals()
+                print("Done. Mote will ask again before each tool sends anything.\n")
+                continue
             elif user_text == "":
                 continue
 

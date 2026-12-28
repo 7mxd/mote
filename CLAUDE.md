@@ -31,9 +31,10 @@ Plain Python against an OpenAI-compatible local endpoint. Learning the loop *is*
     "Report" button;
   - (b) feature-level usage telemetry (which feature, when, how often), **never** content;
   - (c) the inputs of a tool call that needs an outside service (e.g. a city name sent to
-    a weather API), shown to the user in full and approved by them before each call. As
-    with any web request, that service also sees the user's IP address. Every such tool
-    must be registered as a network tool and gated in code.
+    a weather API), shown to the user in full every time, and approved by them either
+    before each call or once as "always" for that tool, which they can undo at any time.
+    As with any web request, that service also sees the user's IP address. Every such
+    tool must be registered as a network tool and gated in code.
 
 ## Secrets
 
